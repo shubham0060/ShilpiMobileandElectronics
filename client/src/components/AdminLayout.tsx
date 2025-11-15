@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { LayoutDashboard, Package, Star, FolderTree, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoImage from "@assets/image_1763234786633.png";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -41,6 +42,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 View Site
               </Button>
             </Link>
+            <ThemeToggle />
             <Link href="/admin/logout">
               <Button variant="ghost" size="sm" className="gap-2" data-testid="button-header-logout">
                 <LogOut className="h-4 w-4" />

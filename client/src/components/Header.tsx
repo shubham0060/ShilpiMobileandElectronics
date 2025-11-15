@@ -1,7 +1,8 @@
 import { Link, useLocation } from "wouter";
-import { Phone, Instagram, Menu, X } from "lucide-react";
+import { Phone, Instagram, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import logoImage from "@assets/image_1763234786633.png";
 import { useState } from "react";
 
@@ -65,6 +66,11 @@ export function Header() {
               </Button>
             </a>
 
+            {/* Theme Toggle */}
+            <div className="hidden sm:flex">
+              <ThemeToggle />
+            </div>
+
             {/* Mobile Menu */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild className="md:hidden">
@@ -109,6 +115,9 @@ export function Header() {
                         <span>Follow on Instagram</span>
                       </Button>
                     </a>
+                    <div className="flex justify-center pt-3">
+                      <ThemeToggle />
+                    </div>
                   </div>
                 </div>
               </SheetContent>
