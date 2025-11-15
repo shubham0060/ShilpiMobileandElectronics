@@ -10,7 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SlidersHorizontal, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { SlidersHorizontal, X, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { Product, Category, ShowcaseSection } from "@shared/schema";
 import { useState, useMemo } from "react";
@@ -24,6 +25,7 @@ export default function Products() {
   const [quickViewCategory, setQuickViewCategory] = useState<Category | undefined>();
   
   // Filters
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState([0, 200000]);
   const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
@@ -62,6 +64,17 @@ export default function Products() {
     if (!products) return [];
 
     let filtered = products.filter((product) => {
+      // Search filter
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        const matchesName = product.name.toLowerCase().includes(query);
+        const matchesDescription = product.description?.toLowerCase().includes(query);
+        const matchesSku = product.sku?.toLowerCase().includes(query);
+        if (!matchesName && !matchesDescription && !matchesSku) {
+          return false;
+        }
+      }
+
       // Category filter
       if (selectedCategories.length > 0 && !selectedCategories.includes(product.categoryId)) {
         return false;
@@ -110,7 +123,7 @@ export default function Products() {
     });
 
     return filtered;
-  }, [products, selectedCategories, priceRange, showFeaturedOnly, showSaleOnly, sortBy]);
+  }, [products, searchQuery, selectedCategories, priceRange, showFeaturedOnly, showSaleOnly, sortBy]);
 
   // Showcase products
   const showcaseProducts = useMemo(() => {
@@ -127,6 +140,7 @@ export default function Products() {
   };
 
   const clearFilters = () => {
+    setSearchQuery("");
     setSelectedCategories([]);
     setPriceRange([0, 200000]);
     setShowFeaturedOnly(false);
@@ -134,7 +148,7 @@ export default function Products() {
     setLocation("/products");
   };
 
-  const hasActiveFilters = selectedCategories.length > 0 || showFeaturedOnly || showSaleOnly || priceRange[0] > 0 || priceRange[1] < 200000;
+  const hasActiveFilters = searchQuery !== "" || selectedCategories.length > 0 || showFeaturedOnly || showSaleOnly || priceRange[0] > 0 || priceRange[1] < 200000;
 
   const FilterPanel = () => (
     <div className="space-y-6">
@@ -270,6 +284,22 @@ export default function Products() {
             {/* Desktop Filters Sidebar */}
             <aside className="hidden lg:block w-64 flex-shrink-0">
               <Card className="p-6 sticky top-24">
+                {/* Search Bar */}
+                <div className="mb-6">
+                  <Label className="text-base font-semibold mb-3 block">Search</Label>
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      type="text"
+                      placeholder="Search products..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-10"
+                      data-testid="input-search"
+                    />
+                  </div>
+                </div>
+
                 <h3 className="font-heading text-lg font-semibold mb-4">Filters</h3>
                 <FilterPanel />
               </Card>
@@ -292,9 +322,24 @@ export default function Products() {
                   </SheetTrigger>
                   <SheetContent side="left" className="w-[300px] sm:w-[400px] overflow-y-auto">
                     <SheetHeader>
-                      <SheetTitle className="font-heading">Filters</SheetTitle>
+                      <SheetTitle className="font-heading">Search & Filters</SheetTitle>
                     </SheetHeader>
-                    <div className="mt-6">
+                    <div className="mt-6 space-y-6">
+                      {/* Mobile Search Bar */}
+                      <div>
+                        <Label className="text-base font-semibold mb-3 block">Search</Label>
+                        <div className="relative">
+                          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                          <Input
+                            type="text"
+                            placeholder="Search products..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="pl-10"
+                            data-testid="input-search-mobile"
+                          />
+                        </div>
+                      </div>
                       <FilterPanel />
                     </div>
                   </SheetContent>
