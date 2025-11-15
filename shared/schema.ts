@@ -52,9 +52,12 @@ export const insertProductSchema = createInsertSchema(products).omit({
   price: z.string().refine((val) => !isNaN(parseFloat(val)) && parseFloat(val) > 0, {
     message: "Price must be a positive number",
   }),
-  salePrice: z.string().optional().refine((val) => !val || (!isNaN(parseFloat(val)) && parseFloat(val) > 0), {
-    message: "Sale price must be a positive number",
-  }),
+  salePrice: z.union([
+    z.string().refine((val) => val === "" || (!isNaN(parseFloat(val)) && parseFloat(val) > 0), {
+      message: "Sale price must be a positive number",
+    }),
+    z.null()
+  ]).optional(),
 });
 
 export type InsertProduct = z.infer<typeof insertProductSchema>;

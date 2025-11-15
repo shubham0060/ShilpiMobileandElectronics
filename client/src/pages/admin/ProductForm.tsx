@@ -170,7 +170,12 @@ export default function ProductForm() {
   };
 
   const onSubmit = (data: InsertProduct) => {
-    saveMutation.mutate(data);
+    // Convert empty salePrice to null
+    const submitData = {
+      ...data,
+      salePrice: data.salePrice === "" ? null : data.salePrice,
+    };
+    saveMutation.mutate(submitData as InsertProduct);
   };
 
   return (
