@@ -63,11 +63,11 @@ export default function ProductForm() {
         onSale: product.onSale,
         featured: product.featured,
         categoryId: product.categoryId,
-        images: product.images,
+        images: product.images || [],
         stock: product.stock || 0,
         sku: product.sku || "",
       });
-      setImageUrls(product.images);
+      setImageUrls(product.images || []);
     }
   }, [product, form]);
 
