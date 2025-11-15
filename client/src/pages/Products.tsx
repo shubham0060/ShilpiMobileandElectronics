@@ -189,7 +189,7 @@ export default function Products() {
         <Slider
           min={0}
           max={200000}
-          step={500}
+          step={100}
           value={priceRange}
           onValueChange={setPriceRange}
           className="mt-2"
