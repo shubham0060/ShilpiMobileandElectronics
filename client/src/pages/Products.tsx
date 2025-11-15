@@ -28,7 +28,7 @@ export default function Products() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState([0, 200000]);
-  const [tempPriceRange, setTempPriceRange] = useState([0, 200000]); // For smooth slider dragging
+  const [isDragging, setIsDragging] = useState(false);
   const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
   const [showSaleOnly, setShowSaleOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -144,7 +144,6 @@ export default function Products() {
     setSearchQuery("");
     setSelectedCategories([]);
     setPriceRange([0, 200000]);
-    setTempPriceRange([0, 200000]);
     setShowFeaturedOnly(false);
     setShowSaleOnly(false);
     setLocation("/products");
@@ -186,14 +185,13 @@ export default function Products() {
       {/* Price Range */}
       <div>
         <Label className="text-base font-semibold mb-3 block">
-          Price Range: ₹{tempPriceRange[0].toLocaleString()} - ₹{tempPriceRange[1].toLocaleString()}
+          Price Range: ₹{priceRange[0].toLocaleString()} - ₹{priceRange[1].toLocaleString()}
         </Label>
         <Slider
           min={0}
           max={200000}
-          step={100}
-          value={tempPriceRange}
-          onValueChange={setTempPriceRange}
+          step={50}
+          defaultValue={priceRange}
           onValueCommit={(value) => setPriceRange(value)}
           className="mt-2"
           data-testid="slider-price"
