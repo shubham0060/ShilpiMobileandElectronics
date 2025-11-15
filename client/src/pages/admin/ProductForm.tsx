@@ -28,8 +28,12 @@ export default function ProductForm() {
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [uploadingImages, setUploadingImages] = useState(false);
 
-  const { data: product } = useQuery<Product>({
+  const { data: product, isLoading } = useQuery<Product>({
     queryKey: ["/api/products", productId],
+    queryFn: async () => {
+      const response = await apiRequest("GET", `/api/products/${productId}`);
+      return response;
+    },
     enabled: !!isEdit,
   });
 
@@ -54,8 +58,8 @@ export default function ProductForm() {
   });
 
   useEffect(() => {
-    if (product) {
-      form.reset({
+    if (product && isEdit) {
+      const formData = {
         name: product.name,
         description: product.description,
         price: product.price,
@@ -66,10 +70,12 @@ export default function ProductForm() {
         images: product.images || [],
         stock: product.stock || 0,
         sku: product.sku || "",
-      });
+      };
+      
+      form.reset(formData);
       setImageUrls(product.images || []);
     }
-  }, [product, form]);
+  }, [product, isEdit]);
 
   const saveMutation = useMutation({
     mutationFn: async (data: InsertProduct) => {
