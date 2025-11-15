@@ -1,0 +1,416 @@
+📄 PRODUCT REQUIREMENT DOCUMENT (PRD)
+Shilpi Mobile & Electronics – Website
+1. Project Overview
+Project Name:
+
+Shilpi Mobile & Electronics – Official Website
+
+Goal:
+
+Create a modern, visually appealing, mobile-responsive website for Shilpi Mobile & Electronics — an offline electronics shop — to showcase their products, increase visibility, and allow customers to browse the catalogue online.
+Includes a secure admin panel for adding, editing, and deleting products.
+
+Primary Objectives:
+
+Provide customers with a clean online catalogue experience.
+
+Display featured products prominently.
+
+Make navigation intuitive across product categories.
+
+Provide essential shop information (location, hours, contact, Instagram).
+
+Allow admin to easily maintain product catalog.
+
+Target Users:
+
+Local customers searching online for nearby electronics retailers.
+
+Returning customers wanting to check product availability.
+
+Visitors from social platforms (Instagram).
+
+2. Scope of Work
+Public-facing pages (3 pages + dynamic components)
+2.1 Landing / Home Page
+
+Contains six major sections:
+
+1. Hero Section
+
+Full-width banner image (device montage).
+
+Headline: “Shilpi Mobile — Electronics You Can Trust.”
+
+Subheadline: “Since 1981 — Mobiles, accessories, laptops, TVs & home appliances.”
+
+Primary CTA: See Products (links to /products)
+
+Optional secondary CTA: Visit Store
+
+2. Quick Highlights Strip
+
+Three info cards:
+
+Location & Hours
+
+Icon + “Khanpur, Delhi — Open 10AM–9PM”
+
+Warranty & Service
+
+Icon + “Authorized products & reliable service”
+
+Cash/Installment Options
+
+Icon + “Easy EMI Available”
+
+3. Featured Products Section
+
+Carousel of 3–5 featured items.
+
+Each product card shows:
+
+Image
+
+Name
+
+Price
+
+Sale details (if on sale)
+
+Badge: Featured or Sale
+
+Quick View button (modal)
+
+Auto-play + swipe + arrows.
+
+4. Categories Preview Section
+
+Horizontal scroll row of category chips:
+
+Mobile Phones
+
+Accessories
+
+Laptops
+
+TVs
+
+Refrigerators
+
+(More categories possible)
+
+Clicking opens /products?category=xyz
+
+5. CTA Band
+
+Full-width coloured band.
+
+Message:
+“Explore our full catalogue of mobiles & electronics.”
+
+Button: See Products
+
+6. Footer
+
+Shop name
+
+Address: 426/1 Village Khanpur M.B Road, Delhi — 110062
+
+Phone number (to be provided)
+
+Instagram link (@shilpi_mobile)
+
+Operating Hours: 10AM–9PM
+
+Copyright © 2025
+
+2.2 Products Page – /products
+Features
+
+Grid layout of all products.
+
+Filters:
+
+Category
+
+Price range
+
+Featured only
+
+On sale only
+
+Sorting options:
+
+Price (low → high)
+
+Price (high → low)
+
+Featured first
+
+Newest first
+
+Each product card:
+
+Image(s)
+
+Name
+
+Price / Sale Price
+
+Badge: Featured or Sale
+
+Quick View button
+
+Quick View Modal
+
+Product image gallery
+
+Name, Price, Sale Price, Description, SKU
+
+Stock quantity
+
+Category
+
+CTA: “Call to Buy”
+
+Close button + ESC support
+
+2.3 About & Contact Page – /about
+Sections
+
+Brand Story
+
+“Since 1981, Shilpi Mobile & Electronics has provided trusted electronics…”
+
+What We Sell
+
+Mobiles, laptops, TVs, refrigerators, accessories, appliances.
+
+Store Address
+
+Google Map Embed
+
+Phone number (tap to call)
+
+Instagram link
+
+Contact Form (optional)
+
+Name
+
+Phone
+
+Message
+
+Sends email to admin
+
+3. Admin Panel (Protected)
+URL: /admin
+
+Password-protected (single admin user).
+
+3.1 Login Page
+
+Username + Password
+
+Hash-based password storage
+
+Remember me (optional)
+
+3.2 Dashboard
+
+Simple stats:
+
+Total products
+
+Featured products
+
+On-sale products
+
+3.3 Product Management (CRUD)
+
+Admin can:
+
+Add product
+
+Edit product
+
+Delete product
+
+Mark/unmark as Featured
+
+Mark/unmark as On Sale
+
+Upload product images
+
+3.4 Product Fields
+Field	Type	Required
+Product Name	Text	Yes
+Description	Long text	Yes
+Price	Decimal	Yes
+Sale Price	Decimal	Optional
+On Sale	Boolean	Optional
+Featured	Boolean	Optional
+Category	Dropdown	Yes
+Images	Multiple upload	Yes
+Stock Quantity	Integer	Optional
+SKU	Text	Optional
+3.5 Image Handling
+
+Support up to 5 images per product.
+
+Auto-resize or compress.
+
+Store in /uploads/products.
+
+4. Product Categories
+
+Initial categories:
+
+Mobile Phones
+
+Accessories
+
+Laptops
+
+TVs
+
+Refrigerators
+
+Additional categories can be added via admin panel or database.
+
+5. Definitions
+Featured Product
+
+A manually selected product highlighted on Home page & filterable on Products page.
+
+On Sale Product
+
+A product with:
+
+on_sale = true
+
+sale_price < price
+UI will show:
+
+Red SALE badge
+
+Struck original price
+
+% off automatically calculated
+
+6. Technology Stack
+Frontend
+
+HTML5 + Tailwind CSS or Bootstrap
+
+Vanilla JS or Alpine.js
+
+Optional: React for richer UI
+
+Swiper.js for carousel
+
+Backend
+
+Recommended: Laravel (PHP)
+
+Easy admin panel
+
+Blade templates
+
+Strong auth system
+
+Works on cheap shared hosting
+
+Alternative: Node.js + Express
+
+Database
+
+MySQL / MariaDB
+
+Hosting
+
+Shared hosting or VPS
+
+Free SSL (Let’s Encrypt)
+
+7. Non-Functional Requirements
+Performance
+
+Load time < 3s on 4G
+
+Lazy load all product images
+
+Security
+
+Admin panel protected behind login
+
+Password hashing
+
+HTTPS required
+
+Limit login attempts
+
+Accessibility
+
+Alt text on images
+
+Keyboard navigation
+
+Proper contrast
+
+SEO
+
+Meta titles/descriptions
+
+Structured data for products
+
+Sitemap.xml
+
+Robots.txt
+
+8. API Requirements
+
+Admin panel actions use internal APIs:
+
+GET /api/products
+
+GET /api/products?featured=1
+
+GET /api/products?category=xyz
+
+POST /api/products (admin only)
+
+PUT /api/products/:id (admin only)
+
+DELETE /api/products/:id (admin only)
+
+9. User Flows
+1. Customer browsing flow
+
+Home → See Featured → Browse categories → Product → Quick View → Call/Visit shop.
+
+2. Admin flow
+
+Login → Dashboard → Add new product → Upload images → Mark as featured → Save.
+
+10. Acceptance Criteria
+
+Products load correctly with filters.
+
+Featured carousel shows only featured products.
+
+Sale badge appears with correct discount.
+
+Admin can add/edit/delete products.
+
+Mobile responsive design.
+
+Fast loading (<3s).
+
+Admin panel inaccessible without login.
+
+All images optimized.
+
+CTA buttons functional.
