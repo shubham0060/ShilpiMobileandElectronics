@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { SlidersHorizontal, X, Search } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { Product, Category, ShowcaseSection } from "@shared/schema";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
 
 type SortOption = "price-low" | "price-high" | "featured" | "newest";
@@ -28,10 +28,19 @@ export default function Products() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState([0, 200000]);
+  const [localPriceRange, setLocalPriceRange] = useState([0, 200000]); // For smooth slider dragging
   const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
   const [showSaleOnly, setShowSaleOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // Debounce price range updates
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setPriceRange(localPriceRange);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [localPriceRange]);
 
   // Get URL params
   const urlParams = new URLSearchParams(window.location.search);
@@ -143,6 +152,7 @@ export default function Products() {
     setSearchQuery("");
     setSelectedCategories([]);
     setPriceRange([0, 200000]);
+    setLocalPriceRange([0, 200000]);
     setShowFeaturedOnly(false);
     setShowSaleOnly(false);
     setLocation("/products");
@@ -184,14 +194,14 @@ export default function Products() {
       {/* Price Range */}
       <div>
         <Label className="text-base font-semibold mb-3 block">
-          Price Range: ₹{priceRange[0].toLocaleString()} - ₹{priceRange[1].toLocaleString()}
+          Price Range: ₹{localPriceRange[0].toLocaleString()} - ₹{localPriceRange[1].toLocaleString()}
         </Label>
         <Slider
           min={0}
           max={200000}
           step={100}
-          value={priceRange}
-          onValueChange={setPriceRange}
+          value={localPriceRange}
+          onValueChange={setLocalPriceRange}
           className="mt-2"
           data-testid="slider-price"
         />
