@@ -1,129 +1,253 @@
 import { type User, type InsertUser, type Product, type InsertProduct, type Category, type InsertCategory, type ShowcaseSection, type InsertShowcaseSection } from "@shared/schema";
+import { supabase } from "./supabase";
 
 export interface IStorage {
-  // User operations
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
 
-  // Product operations
   getAllProducts(): Promise<Product[]>;
   getProductById(id: string): Promise<Product | undefined>;
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product>;
   deleteProduct(id: string): Promise<void>;
 
-  // Category operations
   getAllCategories(): Promise<Category[]>;
   getCategoryById(id: string): Promise<Category | undefined>;
   getCategoryBySlug(slug: string): Promise<Category | undefined>;
   createCategory(category: InsertCategory): Promise<Category>;
   deleteCategory(id: string): Promise<void>;
 
-  // Showcase section operations
   getShowcaseSection(): Promise<ShowcaseSection | undefined>;
   updateShowcaseSection(showcase: InsertShowcaseSection): Promise<ShowcaseSection>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User> = new Map();
-  private products: Map<string, Product> = new Map();
-  private categories: Map<string, Category> = new Map();
-  private showcase: ShowcaseSection | undefined = undefined;
-
+export class SupabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const { data, error } = await supabase
+      .from('users')
+      .select('*')
+      .eq('id', id)
+      .single();
+    
+    if (error || !data) return undefined;
+    return data as User;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find((u) => u.username === username);
+    const { data, error } = await supabase
+      .from('users')
+      .select('*')
+      .eq('username', username)
+      .single();
+    
+    if (error || !data) return undefined;
+    return data as User;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const user: User = {
-      id: crypto.randomUUID(),
-      ...insertUser,
-    };
-    this.users.set(user.id, user);
-    return user;
+    const { data, error } = await supabase
+      .from('users')
+      .insert(insertUser)
+      .select()
+      .single();
+    
+    if (error) throw new Error(`Failed to create user: ${error.message}`);
+    return data as User;
   }
 
   async getAllProducts(): Promise<Product[]> {
-    return Array.from(this.products.values());
+    const { data, error } = await supabase
+      .from('products')
+      .select('*');
+    
+    if (error) throw new Error(`Failed to fetch products: ${error.message}`);
+    return (data || []).map(this.mapProduct);
   }
 
   async getProductById(id: string): Promise<Product | undefined> {
-    return this.products.get(id);
+    const { data, error } = await supabase
+      .from('products')
+      .select('*')
+      .eq('id', id)
+      .single();
+    
+    if (error || !data) return undefined;
+    return this.mapProduct(data);
   }
 
-  async createProduct(insertProduct: InsertProduct): Promise<Product> {
-    const product: Product = {
-      id: crypto.randomUUID(),
-      onSale: false,
-      featured: false,
-      stock: 0,
-      sku: null,
-      salePrice: null,
-      images: [],
-      ...insertProduct,
+  async createProduct(product: InsertProduct): Promise<Product> {
+    const dbProduct = {
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      sale_price: product.salePrice || null,
+      on_sale: product.onSale || false,
+      featured: product.featured || false,
+      category_id: product.categoryId,
+      images: product.images || [],
+      stock: product.stock || 0,
+      sku: product.sku || null,
     };
-    this.products.set(product.id, product);
-    return product;
+
+    const { data, error } = await supabase
+      .from('products')
+      .insert(dbProduct)
+      .select()
+      .single();
+    
+    if (error) throw new Error(`Failed to create product: ${error.message}`);
+    return this.mapProduct(data);
   }
 
-  async updateProduct(id: string, partial: Partial<InsertProduct>): Promise<Product> {
-    const existing = this.products.get(id);
-    if (!existing) {
-      throw new Error(`Product with id ${id} not found`);
-    }
-    const updated = { ...existing, ...partial };
-    this.products.set(id, updated);
-    return updated;
+  async updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product> {
+    const dbProduct: Record<string, unknown> = {};
+    if (product.name !== undefined) dbProduct.name = product.name;
+    if (product.description !== undefined) dbProduct.description = product.description;
+    if (product.price !== undefined) dbProduct.price = product.price;
+    if (product.salePrice !== undefined) dbProduct.sale_price = product.salePrice;
+    if (product.onSale !== undefined) dbProduct.on_sale = product.onSale;
+    if (product.featured !== undefined) dbProduct.featured = product.featured;
+    if (product.categoryId !== undefined) dbProduct.category_id = product.categoryId;
+    if (product.images !== undefined) dbProduct.images = product.images;
+    if (product.stock !== undefined) dbProduct.stock = product.stock;
+    if (product.sku !== undefined) dbProduct.sku = product.sku;
+
+    const { data, error } = await supabase
+      .from('products')
+      .update(dbProduct)
+      .eq('id', id)
+      .select()
+      .single();
+    
+    if (error) throw new Error(`Failed to update product: ${error.message}`);
+    return this.mapProduct(data);
   }
 
   async deleteProduct(id: string): Promise<void> {
-    this.products.delete(id);
+    const { error } = await supabase
+      .from('products')
+      .delete()
+      .eq('id', id);
+    
+    if (error) throw new Error(`Failed to delete product: ${error.message}`);
   }
 
   async getAllCategories(): Promise<Category[]> {
-    return Array.from(this.categories.values());
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*');
+    
+    if (error) throw new Error(`Failed to fetch categories: ${error.message}`);
+    return (data || []) as Category[];
   }
 
   async getCategoryById(id: string): Promise<Category | undefined> {
-    return this.categories.get(id);
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*')
+      .eq('id', id)
+      .single();
+    
+    if (error || !data) return undefined;
+    return data as Category;
   }
 
   async getCategoryBySlug(slug: string): Promise<Category | undefined> {
-    return Array.from(this.categories.values()).find((c) => c.slug === slug);
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*')
+      .eq('slug', slug)
+      .single();
+    
+    if (error || !data) return undefined;
+    return data as Category;
   }
 
-  async createCategory(insertCategory: InsertCategory): Promise<Category> {
-    const category: Category = {
-      id: crypto.randomUUID(),
-      ...insertCategory,
-    };
-    this.categories.set(category.id, category);
-    return category;
+  async createCategory(category: InsertCategory): Promise<Category> {
+    const { data, error } = await supabase
+      .from('categories')
+      .insert(category)
+      .select()
+      .single();
+    
+    if (error) throw new Error(`Failed to create category: ${error.message}`);
+    return data as Category;
   }
 
   async deleteCategory(id: string): Promise<void> {
-    this.categories.delete(id);
+    const { error } = await supabase
+      .from('categories')
+      .delete()
+      .eq('id', id);
+    
+    if (error) throw new Error(`Failed to delete category: ${error.message}`);
   }
 
   async getShowcaseSection(): Promise<ShowcaseSection | undefined> {
-    return this.showcase;
+    const { data, error } = await supabase
+      .from('showcase_section')
+      .select('*')
+      .limit(1)
+      .single();
+    
+    if (error || !data) return undefined;
+    return this.mapShowcase(data);
   }
 
-  async updateShowcaseSection(insertShowcase: InsertShowcaseSection): Promise<ShowcaseSection> {
-    const showcase: ShowcaseSection = {
-      id: this.showcase?.id || crypto.randomUUID(),
-      title: "Handpicked for You",
-      productIds: [],
-      ...insertShowcase,
+  async updateShowcaseSection(showcase: InsertShowcaseSection): Promise<ShowcaseSection> {
+    const existing = await this.getShowcaseSection();
+    
+    const dbShowcase = {
+      title: showcase.title || "Handpicked for You",
+      product_ids: showcase.productIds || [],
     };
-    this.showcase = showcase;
-    return showcase;
+
+    if (existing) {
+      const { data, error } = await supabase
+        .from('showcase_section')
+        .update(dbShowcase)
+        .eq('id', existing.id)
+        .select()
+        .single();
+      
+      if (error) throw new Error(`Failed to update showcase: ${error.message}`);
+      return this.mapShowcase(data);
+    } else {
+      const { data, error } = await supabase
+        .from('showcase_section')
+        .insert(dbShowcase)
+        .select()
+        .single();
+      
+      if (error) throw new Error(`Failed to create showcase: ${error.message}`);
+      return this.mapShowcase(data);
+    }
+  }
+
+  private mapProduct(data: Record<string, unknown>): Product {
+    return {
+      id: data.id as string,
+      name: data.name as string,
+      description: data.description as string,
+      price: data.price as string,
+      salePrice: data.sale_price as string | null,
+      onSale: data.on_sale as boolean,
+      featured: data.featured as boolean,
+      categoryId: data.category_id as string,
+      images: (data.images as string[]) || [],
+      stock: data.stock as number | null,
+      sku: data.sku as string | null,
+    };
+  }
+
+  private mapShowcase(data: Record<string, unknown>): ShowcaseSection {
+    return {
+      id: data.id as string,
+      title: data.title as string,
+      productIds: (data.product_ids as string[]) || [],
+    };
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new SupabaseStorage();
