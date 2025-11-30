@@ -114,9 +114,14 @@ export default function About() {
                     </div>
                     <div>
                       <h4 className="font-semibold mb-1">Phone</h4>
-                      <a href="tel:+911234567890" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-phone">
-                        +91 123 456 7890
-                      </a>
+                      <div className="flex flex-col gap-1">
+                        <a href="tel:+919910326330" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-phone">
+                          +91 9910326330
+                        </a>
+                        <a href="tel:+918800794709" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                          +91 8800794709
+                        </a>
+                      </div>
                     </div>
                   </div>
 

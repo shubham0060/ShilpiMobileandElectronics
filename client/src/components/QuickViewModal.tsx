@@ -140,10 +140,12 @@ export function QuickViewModal({ product, category, isOpen, onClose }: QuickView
 
             {/* CTA */}
             <div className="pt-4 space-y-3">
-              <Button size="lg" className="w-full gap-2" data-testid="button-modal-call">
-                <Phone className="h-5 w-5" />
-                <span>Call to Buy</span>
-              </Button>
+              <a href="tel:+919910326330" className="block">
+                <Button size="lg" className="w-full gap-2" data-testid="button-modal-call">
+                  <Phone className="h-5 w-5" />
+                  <span>Call to Buy</span>
+                </Button>
+              </a>
               <p className="text-xs text-center text-muted-foreground">
                 Visit our store or call us to purchase this product
               </p>

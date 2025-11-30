@@ -11,7 +11,7 @@ import { Slider } from "@/components/ui/slider";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
-import { SlidersHorizontal, X, Search } from "lucide-react";
+import { SlidersHorizontal, X, Search, Phone } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { Product, Category, ShowcaseSection } from "@shared/schema";
 import { useState, useMemo, useEffect } from "react";
@@ -23,7 +23,7 @@ export default function Products() {
   const [, setLocation] = useLocation();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewCategory, setQuickViewCategory] = useState<Category | undefined>();
-  
+
   // Filters
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
@@ -404,7 +404,10 @@ export default function Products() {
         </div>
       </main>
 
-      <Footer />
+      <Footer
+        phone1="9910326330"
+        phone2="8800794709"
+      />
 
       {/* Quick View Modal */}
       <QuickViewModal

@@ -52,7 +52,7 @@ export function Header() {
           {/* Contact Info & Mobile Menu */}
           <div className="flex items-center gap-2">
             {/* Phone */}
-            <a href="tel:+911234567890" className="hidden lg:flex">
+            <a href="tel:+919910326330" className="hidden lg:flex">
               <Button variant="ghost" size="sm" className="gap-2" data-testid="button-call">
                 <Phone className="h-4 w-4" />
                 <span className="font-display font-semibold">Call Us</span>
