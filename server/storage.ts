@@ -189,7 +189,7 @@ export class SupabaseStorage implements IStorage {
       .from('showcase_section')
       .select('*')
       .limit(1)
-      .single();
+      .maybeSingle();
     
     if (error || !data) return undefined;
     return this.mapShowcase(data);
@@ -231,12 +231,12 @@ export class SupabaseStorage implements IStorage {
       name: data.name as string,
       description: data.description as string,
       price: data.price as string,
-      salePrice: data.sale_price as string | null,
-      onSale: data.on_sale as boolean,
-      featured: data.featured as boolean,
+      salePrice: data.sale_price ? String(data.sale_price) : null,
+      onSale: Boolean(data.on_sale),
+      featured: Boolean(data.featured),
       categoryId: data.category_id as string,
       images: (data.images as string[]) || [],
-      stock: data.stock as number | null,
+      stock: data.stock != null ? Number(data.stock) : 0,
       sku: data.sku as string | null,
     };
   }
