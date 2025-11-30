@@ -6,7 +6,7 @@ A modern, full-featured e-commerce catalog website for Shilpi Mobile & Electroni
 ## Tech Stack
 - **Frontend**: React 18 with TypeScript, Tailwind CSS, shadcn/ui components
 - **Backend**: Express.js with Node.js
-- **Database**: PostgreSQL (Neon) with Drizzle ORM
+- **Database**: Supabase (PostgreSQL)
 - **Authentication**: JWT-based admin authentication with bcrypt password hashing
 - **Image Upload**: Multer for handling product images
 - **State Management**: React Query (TanStack Query)
@@ -97,9 +97,9 @@ client/
     lib/             # Utilities (queryClient)
     hooks/           # Custom React hooks
 server/
-  db.ts             # Database connection
+  supabase.ts       # Supabase client configuration
   routes.ts         # API endpoints
-  storage.ts        # Data access layer
+  storage.ts        # Data access layer (SupabaseStorage)
   index.ts          # Express server setup
 shared/
   schema.ts         # Shared TypeScript types and Drizzle schema
@@ -130,7 +130,8 @@ npm run db:push --force # Force push if needed
 ```
 
 ### Environment Variables
-- `DATABASE_URL` - PostgreSQL connection string (auto-configured)
+- `SUPABASE_URL` - Supabase project URL
+- `SUPABASE_ANON_KEY` - Supabase anonymous/public API key
 - `SESSION_SECRET` - JWT secret key (auto-configured)
 - `PORT` - Server port (default: 5000)
 
@@ -143,6 +144,7 @@ npm run db:push --force # Force push if needed
 - HTTPS enforced in production
 
 ## Recent Changes (November 2025)
+- Integrated Supabase for persistent data storage
 - Implemented complete e-commerce catalog with admin panel
 - Added JWT-based authentication system
 - Implemented Multer-based image upload
