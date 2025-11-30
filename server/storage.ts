@@ -1,6 +1,4 @@
-import { users, products, categories, showcaseSection, type User, type InsertUser, type Product, type InsertProduct, type Category, type InsertCategory, type ShowcaseSection, type InsertShowcaseSection } from "@shared/schema";
-import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { type User, type InsertUser, type Product, type InsertProduct, type Category, type InsertCategory, type ShowcaseSection, type InsertShowcaseSection } from "@shared/schema";
 
 export interface IStorage {
   // User operations
@@ -27,109 +25,105 @@ export interface IStorage {
   updateShowcaseSection(showcase: InsertShowcaseSection): Promise<ShowcaseSection>;
 }
 
-export class DatabaseStorage implements IStorage {
-  // User operations
+export class MemStorage implements IStorage {
+  private users: Map<string, User> = new Map();
+  private products: Map<string, Product> = new Map();
+  private categories: Map<string, Category> = new Map();
+  private showcase: ShowcaseSection | undefined = undefined;
+
   async getUser(id: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user || undefined;
+    return this.users.get(id);
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
-    return user || undefined;
+    return Array.from(this.users.values()).find((u) => u.username === username);
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values(insertUser)
-      .returning();
+    const user: User = {
+      id: crypto.randomUUID(),
+      ...insertUser,
+    };
+    this.users.set(user.id, user);
     return user;
   }
 
-  // Product operations
   async getAllProducts(): Promise<Product[]> {
-    return await db.select().from(products);
+    return Array.from(this.products.values());
   }
 
   async getProductById(id: string): Promise<Product | undefined> {
-    const [product] = await db.select().from(products).where(eq(products.id, id));
-    return product || undefined;
+    return this.products.get(id);
   }
 
-  async createProduct(product: InsertProduct): Promise<Product> {
-    const [newProduct] = await db
-      .insert(products)
-      .values(product)
-      .returning();
-    return newProduct;
+  async createProduct(insertProduct: InsertProduct): Promise<Product> {
+    const product: Product = {
+      id: crypto.randomUUID(),
+      onSale: false,
+      featured: false,
+      stock: 0,
+      sku: null,
+      salePrice: null,
+      images: [],
+      ...insertProduct,
+    };
+    this.products.set(product.id, product);
+    return product;
   }
 
-  async updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product> {
-    const [updatedProduct] = await db
-      .update(products)
-      .set(product)
-      .where(eq(products.id, id))
-      .returning();
-    return updatedProduct;
+  async updateProduct(id: string, partial: Partial<InsertProduct>): Promise<Product> {
+    const existing = this.products.get(id);
+    if (!existing) {
+      throw new Error(`Product with id ${id} not found`);
+    }
+    const updated = { ...existing, ...partial };
+    this.products.set(id, updated);
+    return updated;
   }
 
   async deleteProduct(id: string): Promise<void> {
-    await db.delete(products).where(eq(products.id, id));
+    this.products.delete(id);
   }
 
-  // Category operations
   async getAllCategories(): Promise<Category[]> {
-    return await db.select().from(categories);
+    return Array.from(this.categories.values());
   }
 
   async getCategoryById(id: string): Promise<Category | undefined> {
-    const [category] = await db.select().from(categories).where(eq(categories.id, id));
-    return category || undefined;
+    return this.categories.get(id);
   }
 
   async getCategoryBySlug(slug: string): Promise<Category | undefined> {
-    const [category] = await db.select().from(categories).where(eq(categories.slug, slug));
-    return category || undefined;
+    return Array.from(this.categories.values()).find((c) => c.slug === slug);
   }
 
-  async createCategory(category: InsertCategory): Promise<Category> {
-    const [newCategory] = await db
-      .insert(categories)
-      .values(category)
-      .returning();
-    return newCategory;
+  async createCategory(insertCategory: InsertCategory): Promise<Category> {
+    const category: Category = {
+      id: crypto.randomUUID(),
+      ...insertCategory,
+    };
+    this.categories.set(category.id, category);
+    return category;
   }
 
   async deleteCategory(id: string): Promise<void> {
-    await db.delete(categories).where(eq(categories.id, id));
+    this.categories.delete(id);
   }
 
-  // Showcase section operations
   async getShowcaseSection(): Promise<ShowcaseSection | undefined> {
-    const [showcase] = await db.select().from(showcaseSection);
-    return showcase || undefined;
+    return this.showcase;
   }
 
-  async updateShowcaseSection(showcase: InsertShowcaseSection): Promise<ShowcaseSection> {
-    // First check if a showcase section exists
-    const existing = await this.getShowcaseSection();
-    
-    if (existing) {
-      const [updated] = await db
-        .update(showcaseSection)
-        .set(showcase)
-        .where(eq(showcaseSection.id, existing.id))
-        .returning();
-      return updated;
-    } else {
-      const [created] = await db
-        .insert(showcaseSection)
-        .values(showcase)
-        .returning();
-      return created;
-    }
+  async updateShowcaseSection(insertShowcase: InsertShowcaseSection): Promise<ShowcaseSection> {
+    const showcase: ShowcaseSection = {
+      id: this.showcase?.id || crypto.randomUUID(),
+      title: "Handpicked for You",
+      productIds: [],
+      ...insertShowcase,
+    };
+    this.showcase = showcase;
+    return showcase;
   }
 }
 
-export const storage = new DatabaseStorage();
+export const storage = new MemStorage();
