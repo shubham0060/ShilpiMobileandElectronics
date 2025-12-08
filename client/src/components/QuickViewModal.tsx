@@ -84,7 +84,7 @@ export function QuickViewModal({ product, category, isOpen, onClose }: QuickView
             {/* Price */}
             <div>
               {product.onSale && salePrice ? (
-                <div className="space-y-1">
+                <div className="space-y-2">
                   <div className="flex items-baseline gap-3">
                     <span className="font-display text-3xl font-bold text-destructive" data-testid="text-modal-saleprice">
                       ₹{salePrice.toLocaleString('en-IN')}
@@ -96,6 +96,26 @@ export function QuickViewModal({ product, category, isOpen, onClose }: QuickView
                   <p className="text-sm text-destructive font-semibold">
                     Save ₹{(price - salePrice).toLocaleString('en-IN')} ({discount}% off)
                   </p>
+                  {product.saleEndDate && (
+                    <div className="flex items-center gap-2 text-sm">
+                      <Badge variant="secondary" className="bg-yellow-500 text-black hover:bg-yellow-600">
+                        Sale ends: {new Date(product.saleEndDate).toLocaleDateString('en-IN', { 
+                          day: 'numeric', 
+                          month: 'short',
+                          year: 'numeric'
+                        })}
+                      </Badge>
+                    </div>
+                  )}
+                  {product.saleStartDate && (
+                    <p className="text-xs text-muted-foreground">
+                      Sale started: {new Date(product.saleStartDate).toLocaleDateString('en-IN', { 
+                        day: 'numeric', 
+                        month: 'short',
+                        year: 'numeric'
+                      })}
+                    </p>
+                  )}
                 </div>
               ) : (
                 <span className="font-display text-3xl font-bold" data-testid="text-modal-price">

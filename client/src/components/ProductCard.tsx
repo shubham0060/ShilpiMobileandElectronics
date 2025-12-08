@@ -45,11 +45,12 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
         {/* Sale End Date */}
         {product.onSale && product.saleEndDate && (
-          <div className="absolute top-3 left-3">
-            <Badge variant="secondary" className="shadow-lg text-xs">
+          <div className="absolute bottom-3 left-3">
+            <Badge variant="secondary" className="shadow-lg text-xs font-semibold bg-yellow-500 text-black hover:bg-yellow-600">
               Sale ends: {new Date(product.saleEndDate).toLocaleDateString('en-IN', { 
                 day: 'numeric', 
-                month: 'short' 
+                month: 'short',
+                year: 'numeric'
               })}
             </Badge>
           </div>
