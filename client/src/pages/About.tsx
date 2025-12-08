@@ -12,43 +12,43 @@ export default function About() {
       id: "khanpur",
       name: "Khanpur",
       address: "426/1 Village Khanpur M.B Road, Delhi - 110062",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.9926785730447!2d77.29027931508043!3d28.481481082486673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce75d6f0e0d4d%3A0x3e3e3e3e3e3e3e3e!2sKhanpur%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224352.21876476647!2d77.06889829726563!3d28.425874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sShilpi%20Mobile%20%26%20Electronics!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
     },
     {
       id: "devli",
       name: "Devli",
       address: "Devli, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.5!2d77.24!3d28.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI4JzEyLjAiTiA3N8KwMTQnMjQuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.45876476647!2d77.06889829726563!3d28.465874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sDevli%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
     },
     {
       id: "sangam-vihar",
       name: "Sangam Vihar",
       address: "Sangam Vihar, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.2!2d77.25!3d28.49!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI5JzI0LjAiTiA3N8KwMTUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224340.87876476647!2d77.06889829726563!3d28.485874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sSangam%20Vihar%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
     },
     {
       id: "pulphladpur",
       name: "Pulphladpur",
       address: "Pulphladpur, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.5!2d77.28!3d28.46!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI3JzM2LjAiTiA3N8KwMTYnNDguMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224338.21876476647!2d77.06889829726563!3d28.495874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sPulphladpur%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
     },
     {
       id: "molarband",
       name: "Molarband (Badarpur)",
       address: "Molarband, Badarpur, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.8!2d77.30!3d28.49!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI5JzI0LjAiTiA3N8KwMTgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224335.54876476647!2d77.06889829726563!3d28.505874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sMolarband%2C%20Badarpur%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
     },
     {
       id: "jaitpur",
       name: "Jaitpur (Love Kush Chowk)",
       address: "Jaitpur, Love Kush Chowk, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.1!2d77.29!3d28.51!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMwJzM2LjAiTiA3N8KwMTcnMjQuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.2!2d77.29!3d28.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMxJzEyLjAiTiA3N8KwMTcnMjQuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
     },
     {
       id: "khadar",
       name: "Khadar (Samosa Chowk)",
       address: "Khadar, Samosa Chowk, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.4!2d77.31!3d28.50!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMwJzAwLjAiTiA3N8KwMTgnMzYuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.5!2d77.31!3d28.50!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMwJzAwLjAiTiA3N8KwMTgnMzYuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
     }
   ];
 

@@ -43,6 +43,18 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           )}
         </div>
 
+        {/* Sale End Date */}
+        {product.onSale && product.saleEndDate && (
+          <div className="absolute top-3 left-3">
+            <Badge variant="secondary" className="shadow-lg text-xs">
+              Sale ends: {new Date(product.saleEndDate).toLocaleDateString('en-IN', { 
+                day: 'numeric', 
+                month: 'short' 
+              })}
+            </Badge>
+          </div>
+        )}
+
         {/* Quick View Button */}
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
           <Button
