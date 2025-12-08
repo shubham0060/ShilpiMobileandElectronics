@@ -39,6 +39,8 @@ export const products = pgTable("products", {
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   salePrice: decimal("sale_price", { precision: 10, scale: 2 }),
   onSale: boolean("on_sale").notNull().default(false),
+  saleStartDate: text("sale_start_date"),
+  saleEndDate: text("sale_end_date"),
   featured: boolean("featured").notNull().default(false),
   categoryId: varchar("category_id").notNull(),
   images: text("images").array().notNull().default(sql`ARRAY[]::text[]`),
@@ -58,6 +60,8 @@ export const insertProductSchema = createInsertSchema(products).omit({
     }),
     z.null()
   ]).optional(),
+  saleStartDate: z.string().optional().nullable(),
+  saleEndDate: z.string().optional().nullable(),
 });
 
 export type InsertProduct = z.infer<typeof insertProductSchema>;

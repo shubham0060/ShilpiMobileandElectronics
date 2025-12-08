@@ -3,8 +3,57 @@ import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { MapPin, Phone, Clock, Instagram, Smartphone, Laptop, Tv, Refrigerator, Headphones, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useState } from "react";
 
 export default function About() {
+  const locations = [
+    {
+      id: "khanpur",
+      name: "Khanpur",
+      address: "426/1 Village Khanpur M.B Road, Delhi - 110062",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.9926785730447!2d77.29027931508043!3d28.481481082486673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce75d6f0e0d4d%3A0x3e3e3e3e3e3e3e3e!2sKhanpur%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+    },
+    {
+      id: "devli",
+      name: "Devli",
+      address: "Devli, Delhi",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.5!2d77.24!3d28.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI4JzEyLjAiTiA3N8KwMTQnMjQuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+    },
+    {
+      id: "sangam-vihar",
+      name: "Sangam Vihar",
+      address: "Sangam Vihar, Delhi",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.2!2d77.25!3d28.49!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI5JzI0LjAiTiA3N8KwMTUnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+    },
+    {
+      id: "pulphladpur",
+      name: "Pulphladpur",
+      address: "Pulphladpur, Delhi",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.5!2d77.28!3d28.46!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI3JzM2LjAiTiA3N8KwMTYnNDguMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+    },
+    {
+      id: "molarband",
+      name: "Molarband (Badarpur)",
+      address: "Molarband, Badarpur, Delhi",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.8!2d77.30!3d28.49!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI5JzI0LjAiTiA3N8KwMTgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+    },
+    {
+      id: "jaitpur",
+      name: "Jaitpur (Love Kush Chowk)",
+      address: "Jaitpur, Love Kush Chowk, Delhi",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.1!2d77.29!3d28.51!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMwJzM2LjAiTiA3N8KwMTcnMjQuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+    },
+    {
+      id: "khadar",
+      name: "Khadar (Samosa Chowk)",
+      address: "Khadar, Samosa Chowk, Delhi",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3509.4!2d77.31!3d28.50!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMwJzAwLjAiTiA3N8KwMTgnMzYuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+    }
+  ];
+
+  const [selectedLocation, setSelectedLocation] = useState(locations[0]);
+
   const productCategories = [
     { icon: Smartphone, name: "Mobile Phones", description: "Latest smartphones from top brands" },
     { icon: Laptop, name: "Laptops", description: "Powerful laptops for work & play" },
@@ -26,7 +75,7 @@ export default function About() {
               About Shilpi Mobile & Electronics
             </h1>
             <p className="text-lg text-muted-foreground max-w-3xl">
-              Your trusted partner in electronics since 1981
+              Your trusted partner in electronics since 1980
             </p>
           </div>
         </div>
@@ -37,7 +86,7 @@ export default function About() {
             <div className="prose prose-lg max-w-none">
               <h2 className="font-heading text-3xl font-semibold mb-6">Our Story</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Since 1981, Shilpi Mobile & Electronics has been providing trusted electronics and exceptional service to the Khanpur community and beyond. For over four decades, we've built our reputation on quality products, reliable warranties, and customer satisfaction.
+                Since 1980, Shilpi Mobile & Electronics Pvt. Ltd. has been providing trusted electronics and exceptional service to our community and beyond. For over four decades, we've built our reputation on quality products, reliable warranties, and customer satisfaction.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 What started as a small electronics shop has grown into a comprehensive destination for all your technology needs. From the latest smartphones and laptops to televisions and home appliances, we offer a carefully curated selection of products from authorized brands.
@@ -95,6 +144,29 @@ export default function About() {
               <Card className="p-8">
                 <h3 className="font-heading text-xl font-semibold mb-6">Contact Information</h3>
                 <div className="space-y-6">
+                  {/* Location Selector */}
+                  <div>
+                    <h4 className="font-semibold mb-3">Select Location</h4>
+                    <Select
+                      value={selectedLocation.id}
+                      onValueChange={(value) => {
+                        const location = locations.find(loc => loc.id === value);
+                        if (location) setSelectedLocation(location);
+                      }}
+                    >
+                      <SelectTrigger className="w-full" data-testid="select-location">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {locations.map((location) => (
+                          <SelectItem key={location.id} value={location.id}>
+                            {location.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
                   <div className="flex gap-4">
                     <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <MapPin className="h-6 w-6 text-primary" />
@@ -102,8 +174,7 @@ export default function About() {
                     <div>
                       <h4 className="font-semibold mb-1">Address</h4>
                       <p className="text-sm text-muted-foreground" data-testid="text-address">
-                        426/1 Village Khanpur M.B Road<br />
-                        Delhi - 110062, India
+                        {selectedLocation.address}
                       </p>
                     </div>
                   </div>
@@ -157,7 +228,7 @@ export default function About() {
                   </div>
 
                   <div className="pt-4">
-                    <a href="tel:+911234567890">
+                    <a href="tel:+919910326330">
                       <Button size="lg" className="w-full gap-2" data-testid="button-about-call">
                         <Phone className="h-5 w-5" />
                         Call Us Now
@@ -171,14 +242,15 @@ export default function About() {
               <Card className="p-2 overflow-hidden">
                 <div className="aspect-square md:aspect-auto md:h-full min-h-[400px] rounded-lg overflow-hidden">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.9926785730447!2d77.29027931508043!3d28.481481082486673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce75d6f0e0d4d%3A0x3e3e3e3e3e3e3e3e!2sKhanpur%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                    key={selectedLocation.id}
+                    src={selectedLocation.mapUrl}
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Shilpi Mobile & Electronics Location"
+                    title={`Shilpi Mobile & Electronics - ${selectedLocation.name}`}
                     data-testid="iframe-map"
                   />
                 </div>

@@ -60,7 +60,7 @@ export default function Home() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center text-white py-24">
             <Badge variant="secondary" className="mb-6 bg-white/10 backdrop-blur-sm text-white border-white/20" data-testid="badge-hero-since">
               <Star className="h-3 w-3 mr-1 fill-current" />
-              Trusted Since 1981
+              Trusted Since 1980
             </Badge>
             
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold mb-4" data-testid="text-hero-title">
@@ -68,7 +68,7 @@ export default function Home() {
             </h1>
             
             <p className="font-heading text-lg sm:text-xl md:text-2xl mb-8 text-white/90 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
-              Since 1981 — Mobiles, accessories, laptops, TVs & home appliances
+              Since 1980 — Mobiles, accessories, laptops, TVs & home appliances
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

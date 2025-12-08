@@ -30,7 +30,7 @@ export function Header() {
             <img src={logoImage} alt="Shilpi Mobile & Electronics" className="h-12 w-auto" />
             <div className="hidden sm:block">
               <h1 className="font-heading text-lg font-semibold leading-tight">Shilpi Mobile</h1>
-              <p className="text-xs text-muted-foreground">Since 1981</p>
+              <p className="text-xs text-muted-foreground">Since 1980</p>
             </div>
           </Link>
 
@@ -81,10 +81,10 @@ export function Header() {
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <div className="flex flex-col gap-6 mt-8">
                   <div className="flex items-center gap-3">
-                    <img src={logoImage} alt="Shilpi Mobile & Electronics" className="h-12 w-auto" />
+                    <img src={logoImage} alt="Shilpi Mobile & Electronics Pvt. Ltd." className="h-12 w-auto" />
                     <div>
                       <h2 className="font-heading font-semibold">Shilpi Mobile</h2>
-                      <p className="text-sm text-muted-foreground">Since 1981</p>
+                      <p className="text-sm text-muted-foreground">Since 1980</p>
                     </div>
                   </div>
 

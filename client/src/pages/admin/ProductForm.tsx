@@ -17,6 +17,10 @@ import { useLocation, useRoute } from "wouter";
 import { ArrowLeft, Upload, X } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
+import { z } from "zod";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Loader2 } from "lucide-react";
+
 
 export default function ProductForm() {
   const [, params] = useRoute("/admin/products/:id");
@@ -27,6 +31,10 @@ export default function ProductForm() {
 
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [uploadingImages, setUploadingImages] = useState(false);
+
+  // Placeholder for uploadedImages state, to be updated based on original code
+  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
+
 
   const { data: product, isLoading } = useQuery<Product>({
     queryKey: ["/api/products", productId],
@@ -41,7 +49,7 @@ export default function ProductForm() {
     queryKey: ["/api/categories"],
   });
 
-  const form = useForm<InsertProduct>({
+  const form = useForm<z.infer<typeof insertProductSchema>>({
     resolver: zodResolver(insertProductSchema),
     defaultValues: {
       name: "",
@@ -49,6 +57,8 @@ export default function ProductForm() {
       price: "",
       salePrice: "",
       onSale: false,
+      saleStartDate: "",
+      saleEndDate: "",
       featured: false,
       categoryId: "",
       images: [],
@@ -65,15 +75,18 @@ export default function ProductForm() {
         price: product.price,
         salePrice: product.salePrice || "",
         onSale: product.onSale,
+        saleStartDate: product.saleStartDate || "",
+        saleEndDate: product.saleEndDate || "",
         featured: product.featured,
         categoryId: product.categoryId,
         images: product.images || [],
         stock: product.stock || 0,
         sku: product.sku || "",
       };
-      
+
       form.reset(formData);
       setImageUrls(product.images || []);
+      setUploadedImages(product.images || []); // Initialize uploadedImages state
     }
   }, [product, isEdit]);
 
@@ -145,6 +158,7 @@ export default function ProductForm() {
       setImageUrls((prev) => [...prev, ...newUrls]);
       const currentImages = form.getValues("images");
       form.setValue("images", [...currentImages, ...newUrls]);
+      setUploadedImages((prev) => [...prev, ...newUrls]); // Update uploadedImages state
 
       toast({
         title: "Images uploaded",
@@ -167,6 +181,7 @@ export default function ProductForm() {
     const newImages = imageUrls.filter((_, i) => i !== index);
     setImageUrls(newImages);
     form.setValue("images", newImages);
+    setUploadedImages(newImages); // Update uploadedImages state
   };
 
   const onSubmit = (data: InsertProduct) => {
@@ -174,6 +189,9 @@ export default function ProductForm() {
     const submitData = {
       ...data,
       salePrice: data.salePrice === "" ? null : data.salePrice,
+      // Ensure sale dates are null if onSale is false or if they are empty strings
+      saleStartDate: data.onSale ? (data.saleStartDate === "" ? null : data.saleStartDate) : null,
+      saleEndDate: data.onSale ? (data.saleEndDate === "" ? null : data.saleEndDate) : null,
     };
     saveMutation.mutate(submitData as InsertProduct);
   };
@@ -388,6 +406,52 @@ export default function ProductForm() {
                   </FormItem>
                 )}
               />
+
+              {form.watch("onSale") && (
+                <>
+                  <FormField
+                    control={form.control}
+                    name="saleStartDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Sale Start Date</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="date"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          When the sale starts (optional)
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="saleEndDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Sale End Date</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="date"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormDescription>
+                          When the sale ends (optional)
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
+              )}
 
               <FormField
                 control={form.control}

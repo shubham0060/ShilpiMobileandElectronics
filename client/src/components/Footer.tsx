@@ -7,9 +7,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <h3 className="font-heading text-lg font-semibold mb-2">Shilpi Mobile & Electronics</h3>
+            <h3 className="font-heading text-lg font-semibold mb-2">Shilpi Mobile & Electronics Pvt. Ltd.</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Trusted Since 1981
+              Trusted Since 1980
             </p>
             <p className="text-sm text-muted-foreground">
               Your reliable source for mobiles, accessories, laptops, TVs & home appliances.
