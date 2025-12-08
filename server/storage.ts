@@ -83,6 +83,8 @@ export class SupabaseStorage implements IStorage {
       price: product.price,
       sale_price: product.salePrice || null,
       on_sale: product.onSale || false,
+      sale_start_date: product.saleStartDate || null,
+      sale_end_date: product.saleEndDate || null,
       featured: product.featured || false,
       category_id: product.categoryId,
       images: product.images || [],
@@ -105,8 +107,10 @@ export class SupabaseStorage implements IStorage {
     if (product.name !== undefined) dbProduct.name = product.name;
     if (product.description !== undefined) dbProduct.description = product.description;
     if (product.price !== undefined) dbProduct.price = product.price;
-    if (product.salePrice !== undefined) dbProduct.sale_price = product.salePrice;
+    if (product.salePrice !== undefined) dbProduct.sale_price = product.salePrice || null;
     if (product.onSale !== undefined) dbProduct.on_sale = product.onSale;
+    if (product.saleStartDate !== undefined) dbProduct.sale_start_date = product.saleStartDate || null;
+    if (product.saleEndDate !== undefined) dbProduct.sale_end_date = product.saleEndDate || null;
     if (product.featured !== undefined) dbProduct.featured = product.featured;
     if (product.categoryId !== undefined) dbProduct.category_id = product.categoryId;
     if (product.images !== undefined) dbProduct.images = product.images;
@@ -233,6 +237,8 @@ export class SupabaseStorage implements IStorage {
       price: data.price as string,
       salePrice: data.sale_price ? String(data.sale_price) : null,
       onSale: Boolean(data.on_sale),
+      saleStartDate: data.sale_start_date as string | null,
+      saleEndDate: data.sale_end_date as string | null,
       featured: Boolean(data.featured),
       categoryId: data.category_id as string,
       images: (data.images as string[]) || [],
