@@ -64,7 +64,7 @@ export default function Home() {
             </Badge>
             
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold mb-4" data-testid="text-hero-title">
-              Shilpi Mobile — Electronics You Can Trust
+              Shilpi Mobile & Electronics Pvt. Ltd. — Electronics You Can Trust
             </h1>
             
             <p className="font-heading text-lg sm:text-xl md:text-2xl mb-8 text-white/90 max-w-3xl mx-auto" data-testid="text-hero-subtitle">

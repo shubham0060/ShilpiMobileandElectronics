@@ -29,10 +29,10 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       <header className="sticky top-0 z-50 w-full border-b bg-background">
         <div className="flex h-16 items-center gap-4 px-6">
           <Link href="/admin/dashboard" className="flex items-center gap-3">
-            <img src={logoImage} alt="Shilpi Mobile & Electronics" className="h-10 w-auto" />
+            <img src={logoImage} alt="Shilpi Mobile & Electronics Pvt. Ltd." className="h-10 w-auto" />
             <div>
               <h1 className="font-heading font-semibold text-sm">Admin Panel</h1>
-              <p className="text-xs text-muted-foreground">Shilpi Mobile</p>
+              <p className="text-xs text-muted-foreground">Shilpi Mobile & Electronics Pvt. Ltd.</p>
             </div>
           </Link>
 

@@ -72,7 +72,7 @@ export default function About() {
         <div className="border-b bg-muted/30">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
             <h1 className="font-heading text-4xl md:text-5xl font-semibold mb-4" data-testid="text-about-title">
-              About Shilpi Mobile & Electronics
+              About Shilpi Mobile & Electronics Pvt. Ltd.
             </h1>
             <p className="text-lg text-muted-foreground max-w-3xl">
               Your trusted partner in electronics since 1980
@@ -250,7 +250,7 @@ export default function About() {
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title={`Shilpi Mobile & Electronics - ${selectedLocation.name}`}
+                    title={`Shilpi Mobile & Electronics Pvt. Ltd. - ${selectedLocation.name}`}
                     data-testid="iframe-map"
                   />
                 </div>

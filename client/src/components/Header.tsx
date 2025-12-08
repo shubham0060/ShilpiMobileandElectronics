@@ -27,9 +27,9 @@ export function Header() {
         <div className="flex h-20 items-center justify-between gap-4">
           {/* Logo and Shop Name */}
           <Link href="/" className="flex items-center gap-3 hover-elevate active-elevate-2 rounded-md px-2 py-1 -mx-2">
-            <img src={logoImage} alt="Shilpi Mobile & Electronics" className="h-12 w-auto" />
+            <img src={logoImage} alt="Shilpi Mobile & Electronics Pvt. Ltd." className="h-12 w-auto" />
             <div className="hidden sm:block">
-              <h1 className="font-heading text-lg font-semibold leading-tight">Shilpi Mobile</h1>
+              <h1 className="font-heading text-lg font-semibold leading-tight">Shilpi Mobile & Electronics Pvt. Ltd.</h1>
               <p className="text-xs text-muted-foreground">Since 1980</p>
             </div>
           </Link>
@@ -83,7 +83,7 @@ export function Header() {
                   <div className="flex items-center gap-3">
                     <img src={logoImage} alt="Shilpi Mobile & Electronics Pvt. Ltd." className="h-12 w-auto" />
                     <div>
-                      <h2 className="font-heading font-semibold">Shilpi Mobile</h2>
+                      <h2 className="font-heading font-semibold">Shilpi Mobile & Electronics Pvt. Ltd.</h2>
                       <p className="text-sm text-muted-foreground">Since 1980</p>
                     </div>
                   </div>
