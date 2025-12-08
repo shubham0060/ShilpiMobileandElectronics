@@ -76,8 +76,8 @@ export default function ProductForm() {
       const formData = {
         name: product.name,
         description: product.description,
-        price: product.price,
-        salePrice: product.salePrice || "",
+        price: String(product.price),
+        salePrice: product.salePrice ? String(product.salePrice) : "",
         onSale: product.onSale,
         saleStartDate: product.saleStartDate || "",
         saleEndDate: product.saleEndDate || "",
