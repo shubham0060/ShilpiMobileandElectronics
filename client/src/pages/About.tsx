@@ -11,44 +11,23 @@ export default function About() {
     {
       id: "khanpur",
       name: "Khanpur",
-      address: "426/1 Village Khanpur M.B Road, Delhi - 110062",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224352.21876476647!2d77.06889829726563!3d28.425874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sShilpi%20Mobile%20%26%20Electronics!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
-    },
-    {
-      id: "devli",
-      name: "Devli",
-      address: "Devli, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.45876476647!2d77.06889829726563!3d28.465874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sDevli%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
-    },
-    {
-      id: "sangam-vihar",
-      name: "Sangam Vihar",
-      address: "Sangam Vihar, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224340.87876476647!2d77.06889829726563!3d28.485874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sSangam%20Vihar%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
-    },
-    {
-      id: "pulphladpur",
-      name: "Pulphladpur",
-      address: "Pulphladpur, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224338.21876476647!2d77.06889829726563!3d28.495874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sPulphladpur%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      phone: "9818712223",
+      address: "38/4 Pilli Khothi, PNB Bank Road, Khanpur, New Delhi 110062",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14023.396140663623!2d77.21332658715818!3d28.514189399999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce14ee7731efb%3A0x9d035b0663e24b86!2sShilpi%20Communication!5e0!3m2!1sen!2sin!4v1765424067877!5m2!1sen!2sin"
     },
     {
       id: "molarband",
       name: "Molarband (Badarpur)",
-      address: "Molarband, Badarpur, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224335.54876476647!2d77.06889829726563!3d28.505874500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc8b1e0b1c9d%3A0x8e8e8e8e8e8e8e8e!2sMolarband%2C%20Badarpur%2C%20Delhi!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      phone: "9625094644",
+      address: "B 66, Main Road, Molarband Village, Badarpur 110044",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14025.840695722694!2d77.3001022496297!3d28.49579961183103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce6e135979ecf%3A0xe52e998842413263!2sShilpi%20Mobile%20%26%20Electronics!5e0!3m2!1sen!2sin!4v1765424245968!5m2!1sen!2sin"
     },
     {
-      id: "jaitpur",
-      name: "Jaitpur (Love Kush Chowk)",
-      address: "Jaitpur, Love Kush Chowk, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.2!2d77.29!3d28.52!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMxJzEyLjAiTiA3N8KwMTcnMjQuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
-    },
-    {
-      id: "khadar",
-      name: "Khadar (Samosa Chowk)",
-      address: "Khadar, Samosa Chowk, Delhi",
-      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.5!2d77.31!3d28.50!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMwJzAwLjAiTiA3N8KwMTgnMzYuMCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+      id: "sangam-vihar",
+      name: "Sangam Vihar",
+      phone: "8130392969",
+      address: "L 2nd, Shani Bazar Road, Sangam Vihar, New Delhi 110080",
+      mapUrl: ""
     }
   ];
 
@@ -185,14 +164,9 @@ export default function About() {
                     </div>
                     <div>
                       <h4 className="font-semibold mb-1">Phone</h4>
-                      <div className="flex flex-col gap-1">
-                        <a href="tel:+919910326330" className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-phone">
-                          +91 9910326330
-                        </a>
-                        <a href="tel:+918800794709" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                          +91 8800794709
-                        </a>
-                      </div>
+                      <a href={`tel:+91${selectedLocation.phone}`} className="text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-phone">
+                        +91 {selectedLocation.phone}
+                      </a>
                     </div>
                   </div>
 
@@ -228,7 +202,7 @@ export default function About() {
                   </div>
 
                   <div className="pt-4">
-                    <a href="tel:+919910326330">
+                    <a href={`tel:+91${selectedLocation.phone}`}>
                       <Button size="lg" className="w-full gap-2" data-testid="button-about-call">
                         <Phone className="h-5 w-5" />
                         Call Us Now
@@ -241,18 +215,28 @@ export default function About() {
               {/* Google Maps */}
               <Card className="p-2 overflow-hidden">
                 <div className="aspect-square md:aspect-auto md:h-full min-h-[400px] rounded-lg overflow-hidden">
-                  <iframe
-                    key={selectedLocation.id}
-                    src={selectedLocation.mapUrl}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title={`Shilpi Mobile & Electronics Pvt. Ltd. - ${selectedLocation.name}`}
-                    data-testid="iframe-map"
-                  />
+                  {selectedLocation.mapUrl ? (
+                    <iframe
+                      key={selectedLocation.id}
+                      src={selectedLocation.mapUrl}
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title={`Shilpi Mobile & Electronics Pvt. Ltd. - ${selectedLocation.name}`}
+                      data-testid="iframe-map"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-muted/50">
+                      <div className="text-center p-8">
+                        <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                        <p className="text-muted-foreground">Map coming soon for this location</p>
+                        <p className="text-sm text-muted-foreground mt-2">{selectedLocation.address}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </Card>
             </div>
