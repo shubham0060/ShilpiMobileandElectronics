@@ -163,11 +163,6 @@ export default function AdminLogin() {
             </Button>
           </form>
         </Form>
-
-        <div className="mt-6 text-center text-sm text-muted-foreground">
-          <p>Default credentials:</p>
-          <p className="font-mono">username: admin, password: admin123</p>
-        </div>
       </Card>
     </div>
   );

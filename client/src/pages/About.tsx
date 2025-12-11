@@ -30,10 +30,24 @@ export default function About() {
       mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14025.840695722694!2d77.3001022496297!3d28.49579961183103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce6e135979ecf%3A0xe52e998842413263!2sShilpi%20Mobile%20%26%20Electronics!5e0!3m2!1sen!2sin!4v1765424245968!5m2!1sen!2sin"
     },
     {
+      id: "khanpur-2",
+      name: "Khanpur (Pilli Kothi)",
+      phone: "8800220591",
+      address: "40/11 Pilli Kothi, PNB Bank Road, Khanpur, New Delhi 110062",
+      mapUrl: ""
+    },
+    {
       id: "sangam-vihar",
       name: "Sangam Vihar",
       phone: "8130392969",
       address: "L 2nd, Shani Bazar Road, Sangam Vihar, New Delhi 110080",
+      mapUrl: ""
+    },
+    {
+      id: "sangam-vihar-2",
+      name: "Sangam Vihar (Ratiya Marg)",
+      phone: "8448368866",
+      address: "E-67 Ratiya Marg, Main Road, Sangam Vihar, New Delhi 110062",
       mapUrl: ""
     },
     {

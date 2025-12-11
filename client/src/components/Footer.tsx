@@ -1,4 +1,5 @@
-import { MapPin, Phone, Clock, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
+import { Link } from "wouter";
 
 export function Footer() {
   return (
@@ -16,34 +17,25 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Contact */}
+          {/* Pages */}
           <div>
-            <h4 className="font-heading text-base font-semibold mb-4">Contact Us</h4>
-            <div className="space-y-3">
-              <div className="flex gap-3 text-sm">
-                <MapPin className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                <p className="text-muted-foreground">
-                  426/1 Village Khanpur M.B Road<br />
-                  Delhi - 110062
-                </p>
-              </div>
-              <div className="flex gap-3 text-sm">
-                <Phone className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                <div className="flex flex-col gap-1">
-                  <a href="tel:+919910326330" className="text-muted-foreground hover:text-foreground transition-colors">
-                    +91 9910326330
-                  </a>
-                  <a href="tel:+918800794709" className="text-muted-foreground hover:text-foreground transition-colors">
-                    +91 8800794709
-                  </a>
-                </div>
-              </div>
-              <div className="flex gap-3 text-sm">
-                <Clock className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                <p className="text-muted-foreground">
-                  Open Daily: 10:00 AM - 9:00 PM
-                </p>
-              </div>
+            <h4 className="font-heading text-base font-semibold mb-4">Pages</h4>
+            <div className="space-y-2">
+              <Link href="/">
+                <a className="text-sm text-muted-foreground hover:text-foreground transition-colors block">
+                  Home
+                </a>
+              </Link>
+              <Link href="/products">
+                <a className="text-sm text-muted-foreground hover:text-foreground transition-colors block">
+                  Products
+                </a>
+              </Link>
+              <Link href="/about">
+                <a className="text-sm text-muted-foreground hover:text-foreground transition-colors block">
+                  About Us
+                </a>
+              </Link>
             </div>
           </div>
 
