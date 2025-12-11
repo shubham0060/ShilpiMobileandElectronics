@@ -16,6 +16,13 @@ export default function About() {
       mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14023.396140663623!2d77.21332658715818!3d28.514189399999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce14ee7731efb%3A0x9d035b0663e24b86!2sShilpi%20Communication!5e0!3m2!1sen!2sin!4v1765424067877!5m2!1sen!2sin"
     },
     {
+      id: "devli",
+      name: "Devli",
+      phone: "8700118194",
+      address: "A-18, Khanpur Extension, Devli Road, New Delhi 110062",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d219.1209535070285!2d77.2330461363024!3d28.51159558223008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce198ec4216af%3A0x5840fff411d0e3dd!2sA-18A%2C%20Khanpur%20Extension%2C%20Khanpur%2C%20New%20Delhi%2C%20Delhi%20110080!5e0!3m2!1sen!2sin!4v1765424786223!5m2!1sen!2sin"
+    },
+    {
       id: "molarband",
       name: "Molarband (Badarpur)",
       phone: "9625094644",
@@ -28,6 +35,20 @@ export default function About() {
       phone: "8130392969",
       address: "L 2nd, Shani Bazar Road, Sangam Vihar, New Delhi 110080",
       mapUrl: ""
+    },
+    {
+      id: "pulphladpur",
+      name: "Pulphladpur",
+      phone: "7982332204",
+      address: "A-5, Main Surajkund Road, Pulphladpur 110044",
+      mapUrl: ""
+    },
+    {
+      id: "jaitpur",
+      name: "Jaitpur (Love Kush Chowk)",
+      phone: "9818712226",
+      address: "I-57/5 GF Hari Nagar, Extension Badarpur, Lovekush Chowk, New Delhi 110044",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.1575751568844!2d77.32014537511236!3d28.504906475734728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce6fae60c8173%3A0xe7a3dbc19895115c!2sI%2F57%2F8%2C%20Hari%20Nagar%20Extn%2C%20Molar%20Band%2C%20New%20Delhi%2C%20Delhi%20110044!5e0!3m2!1sen!2sin!4v1765425104641!5m2!1sen!2sin"
     }
   ];
 
