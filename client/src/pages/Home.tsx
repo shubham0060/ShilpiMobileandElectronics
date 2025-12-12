@@ -99,7 +99,9 @@ export default function Home() {
                 </div>
                 <h3 className="font-heading text-lg font-semibold mb-2">Location & Hours</h3>
                 <p className="text-sm text-muted-foreground">
-                  Khanpur, Delhi — Open 10AM–9PM
+                  Main Store: Khanpur<br/>
+                  10:30 AM - 9:30 PM<br/>
+                  <span className="text-xs">Visit us for other locations</span>
                 </p>
               </Card>
 
