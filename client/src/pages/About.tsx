@@ -34,28 +34,35 @@ export default function About() {
       name: "Khanpur (Pilli Kothi)",
       phone: "8800220591",
       address: "40/11 Pilli Kothi, PNB Bank Road, Khanpur, New Delhi 110062",
-      mapUrl: ""
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d946.9941993714917!2d77.23125530011383!3d28.514323713958248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce11489106579%3A0x14eff1714a148ab!2sSHILPI%20MOBILE%20AND%20ELECTRONICS%20PVT%20LTD!5e0!3m2!1sen!2sin!4v1765508220364!5m2!1sen!2sin"
     },
     {
       id: "sangam-vihar",
       name: "Sangam Vihar",
       phone: "8130392969",
       address: "L 2nd, Shani Bazar Road, Sangam Vihar, New Delhi 110080",
-      mapUrl: ""
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d346.61572462463187!2d77.23240919739592!3d28.4982678180422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce1af0e0e78c7%3A0x588409b0c7fada2!2sShilpi%20Communication!5e0!3m2!1sen!2sin!4v1765508117446!5m2!1sen!2sin"
     },
     {
       id: "sangam-vihar-2",
       name: "Sangam Vihar (Ratiya Marg)",
       phone: "8448368866",
       address: "E-67 Ratiya Marg, Main Road, Sangam Vihar, New Delhi 110062",
-      mapUrl: ""
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3506.160353382892!2d77.24618357549613!3d28.504822875734735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDMwJzE3LjQiTiA3N8KwMTQnNTUuNSJF!5e0!3m2!1sen!2sin!4v1765508443301!5m2!1sen!2sin"
     },
     {
       id: "pulphladpur",
       name: "Pulphladpur",
       phone: "7982332204",
       address: "A-5, Main Surajkund Road, Pulphladpur 110044",
-      mapUrl: ""
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d219.14489969950674!2d77.29009903666477!3d28.5000668469539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce6d3bc8f6eef%3A0x899700284c8413a2!2sShilpi%20Mobile%20%26%20Electronics%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1765508618279!5m2!1sen!2sin"
+    },
+    {
+      id: "pul-pehladpur",
+      name: "Pul Pehladpur",
+      phone: "8287022279",
+      address: "Shop No 2, Property No 33A, Pul Pehladpur, New Delhi 110044",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3505.9380750390856!2d77.23008347549633!3d28.51151077573108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDMwJzQxLjQiTiA3N8KwMTMnNTcuNiJF!5e0!3m2!1sen!2sin!4v1765508851699!5m2!1sen!2sin"
     },
     {
       id: "jaitpur",
@@ -63,6 +70,13 @@ export default function About() {
       phone: "9818712226",
       address: "I-57/5 GF Hari Nagar, Extension Badarpur, Lovekush Chowk, New Delhi 110044",
       mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.1575751568844!2d77.32014537511236!3d28.504906475734728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce6fae60c8173%3A0xe7a3dbc19895115c!2sI%2F57%2F8%2C%20Hari%20Nagar%20Extn%2C%20Molar%20Band%2C%20New%20Delhi%2C%20Delhi%20110044!5e0!3m2!1sen!2sin!4v1765425104641!5m2!1sen!2sin"
+    },
+    {
+      id: "madanpur-khadar",
+      name: "Madanpur Khadar",
+      phone: "9818712227",
+      address: "H No 1-A, G/F, Madanpur Khadar Extension, New Delhi 110076",
+      mapUrl: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d219.07717625595325!2d77.31171747194288!3d28.53266081716721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDMxJzU3LjQiTiA3N8KwMTgnNDIuMiJF!5e0!3m2!1sen!2sin!4v1765509121640!5m2!1sen!2sin"
     }
   ];
 
@@ -213,7 +227,7 @@ export default function About() {
                       <h4 className="font-semibold mb-1">Hours</h4>
                       <p className="text-sm text-muted-foreground" data-testid="text-hours">
                         Open Daily<br />
-                        10:00 AM - 9:00 PM
+                        10:30 AM - 9:30 PM
                       </p>
                     </div>
                   </div>
