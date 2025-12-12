@@ -112,7 +112,7 @@ export default function About() {
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="prose prose-lg max-w-none">
-              <h2 className="font-heading text-3xl font-semibold mb-6">Our Story</h2>
+              <h2 className="font-heading text-3xl font-semibold mb-6 text-foreground">Our Story</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Since 1980, Shilpi Mobile & Electronics Pvt. Ltd. has been providing trusted electronics and exceptional service to our community and beyond. For over four decades, we've built our reputation on quality products, reliable warranties, and customer satisfaction.
               </p>
