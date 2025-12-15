@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Phone, Star, Package, Hash } from "lucide-react";
+import { CallUsModal } from "@/components/CallUsModal";
 import type { Product, Category } from "@shared/schema";
 import { useState } from "react";
 
@@ -14,6 +15,7 @@ interface QuickViewModalProps {
 
 export function QuickViewModal({ product, category, isOpen, onClose }: QuickViewModalProps) {
   const [selectedImage, setSelectedImage] = useState(0);
+  const [isCallUsOpen, setIsCallUsOpen] = useState(false);
 
   if (!product) return null;
 
@@ -160,18 +162,18 @@ export function QuickViewModal({ product, category, isOpen, onClose }: QuickView
 
             {/* CTA */}
             <div className="pt-4 space-y-3">
-              <a href="tel:+919910326330" className="block">
-                <Button size="lg" className="w-full gap-2" data-testid="button-modal-call">
-                  <Phone className="h-5 w-5" />
-                  <span>Call to Buy</span>
-                </Button>
-              </a>
+              <Button size="lg" className="w-full gap-2" onClick={() => setIsCallUsOpen(true)} data-testid="button-modal-call">
+                <Phone className="h-5 w-5" />
+                <span>Call to Buy</span>
+              </Button>
               <p className="text-xs text-center text-muted-foreground">
                 Visit our store or call us to purchase this product
               </p>
             </div>
           </div>
         </div>
+
+        <CallUsModal isOpen={isCallUsOpen} onClose={() => setIsCallUsOpen(false)} />
       </DialogContent>
     </Dialog>
   );

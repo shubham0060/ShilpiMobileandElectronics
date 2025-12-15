@@ -3,12 +3,14 @@ import { Phone, Instagram, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { CallUsModal } from "@/components/CallUsModal";
 import logoImage from "@assets/image_1763234786633.png";
 import { useState } from "react";
 
 export function Header() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [isCallUsOpen, setIsCallUsOpen] = useState(false);
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -52,12 +54,12 @@ export function Header() {
           {/* Contact Info & Mobile Menu */}
           <div className="flex items-center gap-2">
             {/* Phone */}
-            <a href="tel:+919910326330" className="hidden lg:flex">
+            <button onClick={() => setIsCallUsOpen(true)} className="hidden lg:flex">
               <Button variant="ghost" size="sm" className="gap-2" data-testid="button-call">
                 <Phone className="h-4 w-4" />
                 <span className="font-display font-semibold">Call Us</span>
               </Button>
-            </a>
+            </button>
 
             {/* Instagram */}
             <a href="https://instagram.com/shilpi_mobile" target="_blank" rel="noopener noreferrer" className="hidden sm:flex">
@@ -103,12 +105,12 @@ export function Header() {
                   </nav>
 
                   <div className="border-t pt-6 space-y-3">
-                    <a href="tel:+911234567890" className="block">
+                    <button onClick={() => { setIsOpen(false); setIsCallUsOpen(true); }} className="w-full">
                       <Button variant="outline" className="w-full gap-2" data-testid="button-mobile-call">
                         <Phone className="h-4 w-4" />
                         <span>Call Us</span>
                       </Button>
-                    </a>
+                    </button>
                     <a href="https://instagram.com/shilpi_mobile" target="_blank" rel="noopener noreferrer" className="block">
                       <Button variant="outline" className="w-full gap-2" data-testid="button-mobile-instagram">
                         <Instagram className="h-4 w-4" />
@@ -124,6 +126,8 @@ export function Header() {
             </Sheet>
           </div>
         </div>
+
+        <CallUsModal isOpen={isCallUsOpen} onClose={() => setIsCallUsOpen(false)} />
       </div>
     </header>
   );
