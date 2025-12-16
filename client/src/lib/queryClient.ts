@@ -34,10 +34,18 @@ async function handleRequest(url: string, init?: RequestInit) {
 }
 
 async function fetchJson(url: string) {
-  const res = await handleRequest(url, {
-    headers: getAuthHeaders(),
-  });
-  return res.json();
+  const getAuthHeaders = (): HeadersInit => {
+      const token = localStorage.getItem('token');
+
+      if (!token) {
+        return {};
+      }
+
+      return {
+        Authorization: `Bearer ${token}`,
+      };
+    };
+
 }
 
 export async function apiRequest(method: string, url: string, data?: any) {
@@ -45,7 +53,7 @@ export async function apiRequest(method: string, url: string, data?: any) {
     method,
     headers: {
       "Content-Type": "application/json",
-      ...getAuthHeaders(),
+      ...(getAuthHeaders() as Record<string, string>),
     },
     body: data ? JSON.stringify(data) : undefined,
   });

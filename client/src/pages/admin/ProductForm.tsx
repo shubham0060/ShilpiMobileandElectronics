@@ -161,7 +161,11 @@ export default function ProductForm() {
       // Update form and preview
       setImageUrls((prev) => [...prev, ...newUrls]);
       const currentImages = form.getValues("images");
-      form.setValue("images", [...currentImages, ...newUrls]);
+      form.setValue("images", [
+        ...(currentImages ?? []),
+          ...newUrls
+      ]);
+
       setUploadedImages((prev) => [...prev, ...newUrls]); // Update uploadedImages state
 
       toast({
@@ -301,7 +305,14 @@ export default function ProductForm() {
                   <FormItem>
                     <FormLabel>Sale Price (₹)</FormLabel>
                     <FormControl>
-                      <Input {...field} type="number" step="0.01" placeholder="89999" data-testid="input-saleprice" />
+                      <Input
+                        {...field}
+                        type="number"
+                        step="0.01"
+                        value={field.value ?? ""}
+                        placeholder="89999"
+                        data-testid="input-saleprice"
+                      />
                     </FormControl>
                     <FormDescription>Leave empty if not on sale</FormDescription>
                     <FormMessage />
@@ -319,8 +330,8 @@ export default function ProductForm() {
                       <Input
                         {...field}
                         type="number"
+                        value={field.value ?? ""}
                         placeholder="10"
-                        onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
                         data-testid="input-stock"
                       />
                     </FormControl>
@@ -336,7 +347,12 @@ export default function ProductForm() {
                   <FormItem>
                     <FormLabel>SKU</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="PROD-001" data-testid="input-sku" />
+                      <Input
+                        {...field}
+                        value={field.value ?? ""}
+                        placeholder="PROD-001"
+                        data-testid="input-sku"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

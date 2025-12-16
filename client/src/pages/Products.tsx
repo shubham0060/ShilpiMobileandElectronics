@@ -404,10 +404,7 @@ export default function Products() {
         </div>
       </main>
 
-      <Footer
-        phone1="9910326330"
-        phone2="8800794709"
-      />
+      <Footer/>
 
       {/* Quick View Modal */}
       <QuickViewModal
