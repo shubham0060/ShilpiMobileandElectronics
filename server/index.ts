@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { metrics } from "./metrics";
 import 'dotenv/config';
 
 const app = express();
@@ -13,6 +14,11 @@ app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
   let capturedJsonResponse: Record<string, any> | undefined = undefined;
+
+  // Count every API request
+  if (path.startsWith("/api")) {
+    metrics.apiRequestCount++;
+  }
 
   const originalResJson = res.json;
   res.json = function (bodyJson, ...args) {

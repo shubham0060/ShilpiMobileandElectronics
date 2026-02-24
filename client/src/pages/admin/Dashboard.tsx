@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Package, Star, Tag, Settings, LogOut } from "lucide-react";
+import { Package, Star, Tag, Settings, LogOut, Activity } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { Product } from "@shared/schema";
 import { Link } from "wouter";
@@ -9,6 +9,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function AdminDashboard() {
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
+  });
+
+  const { data: metricsData, isLoading: isMetricsLoading } = useQuery<{ apiRequestCount: number }>({
+    queryKey: ["/api/metrics"],
+    refetchInterval: 5000,
   });
 
   const stats = {
@@ -82,6 +87,32 @@ export default function AdminDashboard() {
               </div>
             </Card>
           </>
+        )}
+      </div>
+
+      {/* API Metrics */}
+      <div>
+        <h2 className="font-heading text-xl font-semibold mb-4">API Metrics</h2>
+        {isMetricsLoading ? (
+          <Card className="p-6">
+            <Skeleton className="h-12 w-12 rounded-lg mb-4" />
+            <Skeleton className="h-8 w-24 mb-2" />
+            <Skeleton className="h-4 w-40" />
+          </Card>
+        ) : (
+          <Card className="p-6 hover-elevate transition-all max-w-xs">
+            <div className="flex items-center gap-4">
+              <div className="h-12 w-12 rounded-lg bg-green-500/10 flex items-center justify-center">
+                <Activity className="h-6 w-6 text-green-600" />
+              </div>
+              <div>
+                <p className="font-display text-4xl font-bold" data-testid="text-api-request-count">
+                  {metricsData?.apiRequestCount ?? 0}
+                </p>
+                <p className="text-sm text-muted-foreground">API Requests Handled</p>
+              </div>
+            </div>
+          </Card>
         )}
       </div>
 

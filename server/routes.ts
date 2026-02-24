@@ -9,6 +9,8 @@ import multer from "multer";
 import { randomUUID } from "crypto";
 import path from "path";
 import fs from "fs";
+import { metrics } from "./metrics";
+import rateLimit from "express-rate-limit";
 
 const JWT_SECRET = process.env.SESSION_SECRET || "shilpi-mobile-electronics-secret-key";
 
@@ -346,6 +348,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.status(400).json({ error: error.message || "Failed to update showcase section" });
     }
+  });
+
+  // Metrics endpoint - rate limited to 30 requests per minute per IP
+  const metricsLimiter = rateLimit({ windowMs: 60 * 1000, limit: 30 });
+  app.get("/api/metrics", metricsLimiter, authenticateAdmin, (req, res) => {
+    res.json({ apiRequestCount: metrics.apiRequestCount });
   });
 
   const httpServer = createServer(app);

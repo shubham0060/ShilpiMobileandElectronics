@@ -34,18 +34,22 @@ async function handleRequest(url: string, init?: RequestInit) {
 }
 
 async function fetchJson(url: string) {
-  const getAuthHeaders = (): HeadersInit => {
-      const token = localStorage.getItem('token');
+  const getHeaders = (): HeadersInit => {
+    const token = localStorage.getItem('admin_token');
 
-      if (!token) {
-        return {};
-      }
+    if (!token) {
+      return {};
+    }
 
-      return {
-        Authorization: `Bearer ${token}`,
-      };
+    return {
+      Authorization: `Bearer ${token}`,
     };
+  };
 
+  const res = await fetch(url, {
+    headers: getHeaders(),
+  });
+  return throwOnFail(res).then(r => r.json());
 }
 
 export async function apiRequest(method: string, url: string, data?: any) {
